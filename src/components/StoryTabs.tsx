@@ -104,7 +104,6 @@ export function StoryTabs({ stories }: { stories: Story[] }) {
           )}
         </div>
       ))}
-      <p className="m-note">Stories are illustrative and to be signed off by compliance before launch.</p>
     </div>
   );
 }

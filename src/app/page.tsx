@@ -4,13 +4,14 @@ import { CtaBand, AccordionItem, TextLink } from "@/components/Sections";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { Icon, IconBox } from "@/components/Icon";
 import { heroSlides, panels, planning, trust } from "@/content/home";
+import { mdMessage } from "@/content/about";
 import { stories } from "@/content/who";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Campbell Munro | Independent Financial Planning",
   absoluteTitle: true,
-  description: "Independent, family-owned financial planning and investment management for business owners, families and people planning retirement. Free first meeting. FCA authorised.",
+  description: "Independent, family-owned financial planning, tax advice and investment management for individuals, business owners and families. Free first meeting. FCA authorised.",
   path: "/",
 });
 
@@ -34,7 +35,7 @@ export default function HomePage() {
       <section className="m-w m-sec m-split m-who-sum">
         <div className="grow rv">
           <h2 className="m-h2">Whatever life stage you&apos;re at, we can help you plan for your future</h2>
-          <p>From building a business to passing wealth on, our advice starts with where you are now and where you want to be.</p>
+          <p>Our advice starts with where you are now and where you want to be.</p>
           <div>
             <Link href="/who-we-help#stories" className="m-btn m-btn-s">Read the client stories</Link>
           </div>
@@ -48,7 +49,7 @@ export default function HomePage() {
               summary={<span><small>{s.tab}</small>{s.homeTitle}</span>}
             >
               <p>{s.homeSummary}</p>
-              {!s.placeholder && <TextLink href={`/who-we-help#${s.id}`}>Read {s.who.split(",")[0]}&apos;s story</TextLink>}
+              <TextLink href={`/who-we-help#${s.id}`}>Read {s.readLabel} story</TextLink>
             </AccordionItem>
           ))}
         </div>
@@ -70,7 +71,7 @@ export default function HomePage() {
         <div className="m-ph m-md-ph rv">[Photo of David Munro]</div>
         <div className="grow rv">
           <h2 className="m-h2">A message from our Managing Director</h2>
-          <p className="m-quote">&ldquo;When clients come to us, they&apos;re often facing decisions that will affect their family, their retirement or their future security. Our role isn&apos;t simply to recommend investments. It&apos;s to give clarity, guidance and reassurance at every stage of life.&rdquo;</p>
+          {mdMessage.paragraphs.map((p) => <p className="m-quote" key={p.slice(0, 24)}>{p}</p>)}
           <p className="m-by"><b>David Munro</b>, Managing Director</p>
           <div><TextLink href="/about-us#message">Read David&apos;s full message</TextLink></div>
         </div>
@@ -82,7 +83,7 @@ export default function HomePage() {
         <div className="m-w m-sec">
           <div className="m-sec-head rv">
             <h2 className="m-h2">Comprehensive financial planning</h2>
-            <p>One joined-up plan for your whole financial life, with your own adviser and a portfolio managed by our in-house team included as part of the service.</p>
+            <p>An ongoing service covering every area of your finances, with your adviser there to support you.</p>
           </div>
           <div className="m-grid5">
             {planning.map((p) => (

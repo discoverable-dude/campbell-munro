@@ -308,7 +308,7 @@ img{max-width:100%}
 .m-steps .m-step .m-tag{grid-column:2;grid-row:1;align-self:end;margin-bottom:2px}
 .m-steps .m-step .m-tag+h3{grid-row:2;align-self:start}
 .m-steps .m-step p{grid-column:3;grid-row:1 / span 2;font-size:17px}
-.m-steps .m-arr{transform:rotate(90deg);margin:-6px 0 -6px 42px;position:relative;z-index:1;align-self:flex-start}
+.m-steps .m-arr{margin:-6px 0 -6px 42px;position:relative;z-index:1;align-self:flex-start}
 .site .m-cta h2{max-width:20ch}
 @media (max-width:720px){
   .m-steps .m-step{grid-template-columns:44px minmax(0,1fr);padding:20px}
@@ -610,7 +610,8 @@ html[data-icons="e"] .m-ic{background:var(--mist);color:var(--blue);width:64px;h
 @media (prefers-reduced-motion:reduce){.lo-tile-more{transition:none}.lo-md-body,.lo-rail-panel{animation:none}}
 
 /* ---------- Divider options (temporary review page) ---------- */
-.do-strip{position:relative;height:250px;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.do-strip{position:relative;height:340px;display:grid;place-items:center;isolation:isolate;overflow:hidden;background-size:cover;background-position:center;background-attachment:fixed}
+@media (max-width:1024px),(hover:none){.do-strip{background-attachment:scroll;height:260px}}
 .do-strip img{object-fit:cover;z-index:-2}
 .do-strip-shade{position:absolute;inset:0;background:rgba(25,34,109,.55);z-index:-1}
 .do-strip p{font-family:var(--fh);font-size:38px;font-weight:400;color:#FFFFFF;text-align:center;padding:0 24px;text-wrap:balance}
@@ -745,3 +746,79 @@ html[data-icons="e"] .m-ic{background:var(--mist);color:var(--blue);width:64px;h
 .dp-actions button{font-family:var(--fh);font-size:13px;color:var(--navy)!important;border:1.5px solid var(--navy);background:#FFFFFF;border-radius:8px;padding:6px 12px}
 .dp-note{font-family:var(--fb);font-size:13px;color:var(--blue);min-height:1.2em;margin:0}
 @media (max-width:720px){.dp{left:10px;bottom:10px}.dp-panel{bottom:54px}}
+
+/* ---------- Hero: a different second button for each message ---------- */
+.m-cta-stack{display:grid}
+.m-cta-stack .m-btn{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s,background .4s ease}
+.m-cta-stack .m-btn.is-active{opacity:1;visibility:visible;transition-delay:.9s,0s,0s}
+.m-hero-title--long{font-size:50px;line-height:1.1}
+@media (max-width:720px){.m-hero-title--long{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.m-cta-stack .m-btn{transition:none}}
+
+/* ---------- Home trust strip: five items ---------- */
+.m-trust{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:20px 24px}
+.m-trust b{font-size:22px}
+@media (max-width:1000px){.m-trust{grid-template-columns:repeat(2,minmax(0,1fr))!important}.m-trust>div:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:720px){.m-trust{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ---------- About: independent hit list ---------- */
+.m-hit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.m-hit-col{background:#FFFFFF;border-radius:var(--r);padding:32px 32px 28px}
+.m-hit-col h3{font-size:24px;margin-bottom:18px}
+.m-hit-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.m-hit-col li{display:flex;align-items:center;gap:16px;font-size:19px;color:var(--ink)}
+.m-hit-col .m-ic{width:34px;height:34px;font-size:17px;border-radius:999px;flex:none}
+.m-hit-yes .m-ic{background:#E3F1E7;color:#1E6B3A}
+.m-hit-no{background:#FFFFFF}
+.m-hit-no .m-ic{background:#FBEAEA;color:#9B2C2C}
+@media (max-width:720px){.m-hit{grid-template-columns:minmax(0,1fr)}.m-hit-col{padding:24px}}
+html[data-icons] .m-hit-col .m-ic{width:34px!important;height:34px!important;font-size:17px!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:999px!important;justify-content:center!important;align-self:auto!important}
+html[data-icons] .m-hit-yes .m-ic{background:#E3F1E7!important;color:#1E6B3A!important}
+html[data-icons] .m-hit-no .m-ic{background:#FBEAEA!important;color:#9B2C2C!important}
+html[data-icons] .m-hit-col .m-ic svg{stroke-width:2.2}
+
+/* ---------- About: fees ---------- */
+.m-fees-gap{margin-top:14px}
+.m-fees-note{flex-basis:100%;font-family:var(--fh);font-size:19px;color:var(--navy)}
+
+/* ---------- Team: tiers by office, then Advisers and Support ---------- */
+.tt-office{margin-top:40px}
+.tt-h{font-size:26px;display:flex;align-items:center;gap:10px;margin-bottom:20px!important;padding-bottom:14px;border-bottom:2px solid var(--gorse)}
+.tt-h svg{color:var(--blue)}
+.tt-group{margin-bottom:28px}
+.tt-group h4{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--blue);margin-bottom:14px}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+.tt-tile{background:#FFFFFF;border-radius:var(--r);padding:16px 16px 20px;display:flex;flex-direction:column;gap:4px}
+.tt-tile .to-ph{margin-bottom:12px}
+.tt-tile h5{font-family:var(--fh);font-weight:500;font-size:20px;color:var(--navy);margin:0}
+.tt-tile .role{font-size:16px;color:var(--ink);line-height:1.35}
+.tt-bio{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.tt-bio summary{display:inline-flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:500;font-size:15px;color:var(--blue)}
+.tt-bio summary i{width:26px;height:26px;border-radius:999px;border:1.5px solid var(--blue);position:relative}
+.tt-bio summary i::before,.tt-bio summary i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.8px;background:var(--blue);transform:translate(-50%,-50%);transition:transform .4s ease}
+.tt-bio summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tt-bio[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.tt-bio p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:10px!important}
+.to-clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.to-clamp-hover{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1000px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tt-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Contact ---------- */
+.m-extra{font-size:16px;color:var(--ink);padding-left:30px}
+
+/* ---------- Client login: Plannr first, other platforms smaller ---------- */
+.m-portal-main{background:linear-gradient(135deg,#19226D,#015CAB);color:#FFFFFF;border-radius:var(--r);padding:44px 48px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.m-portal-main small{font-family:var(--fh);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#C9D6EA}
+.m-portal-main h2{color:#FFFFFF;font-size:44px;margin:6px 0 10px}
+.m-portal-main p{color:#E6EDF7;font-size:19px;max-width:40ch}
+.m-portal-main-links{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.m-portal-main .m-btn{padding:16px 30px;font-size:18px}
+.m-portal-link{font-family:var(--fh);font-weight:500;color:#FFFFFF!important;text-decoration:underline}
+.m-portal-others{margin-top:56px}
+.m-portal-h{font-size:26px;margin-bottom:6px!important}
+.m-portal-others>p{color:var(--muted);margin-bottom:20px!important}
+.m-portal-others .m-card{padding:20px 22px;gap:6px}
+.m-portal-others .m-portal h3{font-size:19px}
+.m-portal-others .m-card p{font-size:15px}
+@media (max-width:720px){.m-portal-main{padding:28px 24px}.m-portal-main h2{font-size:34px}}

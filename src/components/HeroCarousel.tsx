@@ -92,14 +92,20 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           <div className="m-hero-copy-stack">
             {slides.map((s, i) => (
               <div key={s.title} className={`m-hero-copy${i === 0 ? " m-hero-first" : ""}${active === i ? " is-active" : ""}`} aria-hidden={active !== i}>
-                {i === 0 ? <h1 className="m-hero-title">{s.title}</h1> : <p className="m-hero-title">{s.title}</p>}
+                {i === 0 ? <h1 className={`m-hero-title${s.title.length > 60 ? " m-hero-title--long" : ""}`}>{s.title}</h1> : <p className={`m-hero-title${s.title.length > 60 ? " m-hero-title--long" : ""}`}>{s.title}</p>}
                 <p className="m-lede">{s.lede}</p>
               </div>
             ))}
           </div>
           <div className="m-btns">
             <Link href="/contact" className="m-btn m-btn-p">Book a free first meeting</Link>
-            <Link href="/who-we-help" className="m-btn m-btn-ow">Who we help</Link>
+            <div className="m-cta-stack">
+              {slides.map((s, i) => (
+                <Link key={s.cta.href} href={s.cta.href} className={`m-btn m-btn-ow${active === i ? " is-active" : ""}`} aria-hidden={active !== i} tabIndex={active === i ? 0 : -1}>
+                  {s.cta.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>

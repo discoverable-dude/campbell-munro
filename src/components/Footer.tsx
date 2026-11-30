@@ -28,7 +28,7 @@ export function Footer() {
               <Image className="ft-logo-col" src="/images/logo.png" alt="Campbell Munro" width={235} height={30} />
               <Image className="ft-logo-wht" src="/images/logo-white.png" alt="" width={235} height={30} aria-hidden="true" />
             </Link>
-            <p>Independent financial planning and investment management for business owners, families and anyone planning their next stage.</p>
+            <p>Independent financial planning, tax advice and investment management for individuals, business owners, families and anyone planning their next stage.</p>
           </div>
           <nav aria-label="Footer">
             <h2 className="m-ft-h">Explore</h2>

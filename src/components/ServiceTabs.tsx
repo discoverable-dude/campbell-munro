@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Area } from "@/content/offer";
+import { HASH_EVENT } from "./ClientEffects";
 import { Icon, IconBox } from "./Icon";
 
 function useRoving(count: number, onChange: (i: number) => void, horizontal: boolean) {
@@ -17,6 +18,25 @@ function useRoving(count: number, onChange: (i: number) => void, horizontal: boo
     refs.current[next]?.focus();
   };
   return { refs, onKey };
+}
+
+/** Selects the service named in the URL hash (e.g. #retirement-planning) and brings the section into view. */
+function useHashSelect(areas: Area[], select: (i: number) => void) {
+  useEffect(() => {
+    const pick = (id: string) => {
+      const n = areas.findIndex((a) => a.id === id);
+      if (n < 0) return;
+      select(n);
+      document.getElementById("planning")?.scrollIntoView({ block: "start" });
+    };
+    const on = (e: Event) => pick((e as CustomEvent<string>).detail);
+    window.addEventListener(HASH_EVENT, on);
+    const raf = requestAnimationFrame(() => pick(decodeURIComponent(window.location.hash.slice(1))));
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener(HASH_EVENT, on);
+    };
+  }, [areas, select]);
 }
 
 function Detail({ a }: { a: Area }) {
@@ -34,6 +54,7 @@ function Detail({ a }: { a: Area }) {
 export function ServiceMasterDetail({ areas }: { areas: Area[] }) {
   const [i, setI] = useState(0);
   const { refs, onKey } = useRoving(areas.length, setI, false);
+  useHashSelect(areas, setI);
   return (
     <div className="lo-md">
       <div className="lo-md-list" role="tablist" aria-orientation="vertical" aria-label="Our services">
@@ -47,7 +68,7 @@ export function ServiceMasterDetail({ areas }: { areas: Area[] }) {
       </div>
       <div className="lo-md-panel">
         {areas.map((a, n) => (
-          <div key={a.id} id={`mdp-${a.id}`} role="tabpanel" aria-labelledby={`md-${a.id}`} hidden={i !== n} className="lo-md-body">
+          <div key={a.id} id={`mdp-${a.id}`} role="tabpanel" aria-labelledby={`md-${a.id}`} hidden={i === n ? undefined : ("until-found" as unknown as boolean)} className="lo-md-body">
             <Detail a={a} />
           </div>
         ))}
@@ -60,6 +81,7 @@ export function ServiceMasterDetail({ areas }: { areas: Area[] }) {
 export function ServiceIconRail({ areas }: { areas: Area[] }) {
   const [i, setI] = useState(0);
   const { refs, onKey } = useRoving(areas.length, setI, true);
+  useHashSelect(areas, setI);
   return (
     <div className="lo-rail">
       <div className="lo-rail-tabs" role="tablist" aria-label="Our services">
@@ -71,7 +93,7 @@ export function ServiceIconRail({ areas }: { areas: Area[] }) {
         ))}
       </div>
       {areas.map((a, n) => (
-        <div key={a.id} id={`rlp-${a.id}`} role="tabpanel" aria-labelledby={`rl-${a.id}`} hidden={i !== n} className="lo-rail-panel">
+        <div key={a.id} id={`rlp-${a.id}`} role="tabpanel" aria-labelledby={`rl-${a.id}`} hidden={i === n ? undefined : ("until-found" as unknown as boolean)} className="lo-rail-panel">
           <div className="lo-rail-intro">
             <h3>{a.title}</h3>
             <p className="lo-lead">{a.blurb}</p>

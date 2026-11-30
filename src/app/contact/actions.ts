@@ -38,7 +38,7 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
       from,
       to,
       replyTo: values.email,
-      subject: `Website enquiry: ${values.name} (${values.topic})`,
+      subject: `Website enquiry: ${values.name}`,
       html,
       text,
       attachments: [{ filename: "campbell-munro-logo.png", content: Buffer.from(EMAIL_LOGO_BASE64, "base64"), contentType: "image/png", contentId: LOGO_CID }],

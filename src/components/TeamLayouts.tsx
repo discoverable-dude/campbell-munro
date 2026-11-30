@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Person } from "@/content/about";
 import { Icon } from "./Icon";
 
+const bioText = (p: Person) => (p.bio ? p.bio.join(" ") : "");
+
 const Creds = ({ p }: { p: Person }) =>
   p.credentials ? <ul className="m-creds" aria-label="Qualifications">{p.credentials.map((c) => <li key={c}>{c}</li>)}</ul> : null;
 
@@ -10,26 +12,6 @@ const Office = ({ p }: { p: Person }) => <span className="off"><Icon name="pin" 
 export const Portrait = ({ ratio = "4 / 5", label = "[Portrait]" }: { ratio?: string; label?: string }) => (
   <div className="to-ph" style={{ aspectRatio: ratio }}>{label}</div>
 );
-
-/** A. The current uniform grid. */
-export function TeamUniform({ team }: { team: Person[] }) {
-  return (
-    <div className="m-team">
-      {team.map((p) => (
-        <div className="m-person" key={p.name}>
-          <div className="m-ph">[Portrait]</div>
-          <div className="txt">
-            <h3>{p.name}</h3>
-            <span className="role">{p.role}</span>
-            <Creds p={p} />
-            <Office p={p} />
-            <p className="bio">{p.bio}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 /** B. The Managing Director large, everyone else in a tighter grid. */
 export function TeamLead({ team }: { team: Person[] }) {
@@ -42,7 +24,7 @@ export function TeamLead({ team }: { team: Person[] }) {
           <h3>{lead.name}</h3>
           <span className="role">{lead.role}</span>
           <Creds p={lead} />
-          <p className="bio">{lead.bio}</p>
+          {lead.bio && <p className="bio to-clamp">{bioText(lead)}</p>}
           <Office p={lead} />
         </div>
       </div>
@@ -76,7 +58,7 @@ export function TeamHover({ team }: { team: Person[] }) {
             <h3>{p.name}</h3>
             <span>{p.role}</span>
             <Creds p={p} />
-            <p>{p.bio}</p>
+            {p.bio && <p className="to-clamp-hover">{bioText(p)}</p>}
             <Link href="/contact">Book a free meeting <Icon name="arrow" /></Link>
           </div>
         </div>

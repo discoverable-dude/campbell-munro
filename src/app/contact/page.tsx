@@ -3,7 +3,7 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/Sections";
 import { breadcrumbs, pageMeta } from "@/lib/metadata";
-import { SITE, SITE_URL } from "@/lib/site";
+import { SITE, SITE_URL, toTel } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Book a Free First Meeting",
@@ -25,18 +25,17 @@ export default function ContactPage() {
             <h3>What happens next</h3>
             <p>An adviser gets in touch within one working day to arrange a time. Your first meeting is free, with no obligation, in person or by video call.</p>
           </div>
-          <div className="m-box m-appt rv">
-            <h3><Icon name="clock" />Visits are by appointment</h3>
-            <p>We&apos;re a working office with no reception, so we can&apos;t see people who turn up unannounced. Please book a meeting first and we&apos;ll confirm where to meet.</p>
-          </div>
           {SITE.offices.map((o) => (
             <div className="m-box rv" key={o.id}>
               <h3><Icon name="pin" />{o.name}</h3>
               <address style={{ fontStyle: "normal" }}>{o.street}, {o.locality}, {o.region} {o.postcode}</address>
-              <p className="m-dl">
-                <Icon name="phone" />
-                {o.phone ? <a href={`tel:${"+44" + o.phone.replace(/\s/g, "").replace(/^0/, "")}`}>{o.phone}</a> : "[Lichfield number to confirm]"}
-              </p>
+              {o.phone && (
+                <p className="m-dl">
+                  <Icon name="phone" />
+                  <a href={`tel:${toTel(o.phone)}`}>{o.phone}</a>
+                </p>
+              )}
+              {o.extra && <p className="m-extra">{o.extra}</p>}
             </div>
           ))}
           <div className="m-box rv">

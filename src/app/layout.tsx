@@ -63,7 +63,7 @@ const organisation = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${outfit.variable} ${source.variable}`} data-footer="mist" data-icons="a" suppressHydrationWarning>
+    <html lang="en-GB" className={`${outfit.variable} ${source.variable}`} data-footer="sky" data-icons="c" suppressHydrationWarning>
       <head>
         {/* Sets "js" (scroll-reveal styles only apply once JS runs, so content is never hidden without it) and applies any
             footer/icon choice from the design options panel before first paint. */}

@@ -2,14 +2,14 @@
 
 import type { Person } from "@/content/about";
 import { useDesign } from "./DesignOptions";
-import { TeamGrid } from "./TeamGrid";
+import { TeamTiers } from "./TeamTiers";
 import { TeamByOffice, TeamHover, TeamLead } from "./TeamLayouts";
 import { TeamPanel } from "./TeamPanel";
 
-/** The team, in whichever layout is chosen in the design options panel. The filterable grid is the default. */
+/** The team, in whichever layout is chosen in the design options panel. The tiered grid is the default. */
 export function TeamSwitch({ team }: { team: Person[] }) {
   const { team: layout } = useDesign();
-  if (layout === "a") return <TeamGrid team={team} />;
+  if (layout === "a") return <TeamTiers team={team} />;
   return (
     <>
       <div className="m-split m-team-head">

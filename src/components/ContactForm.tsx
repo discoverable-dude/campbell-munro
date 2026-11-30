@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { submitEnquiry } from "@/app/contact/actions";
-import { MEETING_PLACES, TOPICS, type EnquiryState } from "@/lib/enquiry";
+import { MEETING_PLACES, type EnquiryState } from "@/lib/enquiry";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, {});
@@ -29,20 +29,12 @@ export function ContactForm() {
         <input name="email" type="email" autoComplete="email" required defaultValue={v.email} aria-invalid={!!fe.email} aria-describedby={fe.email ? "err-email" : undefined} />
         {fe.email && <span className="m-err" id="err-email">{fe.email}</span>}
       </label>
-      <div className="m-row">
-        <label>
-          What would you like to talk about?
-          <select name="topic" defaultValue={v.topic ?? TOPICS[0]}>
-            {TOPICS.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-        <label>
-          Where would you like to meet?
-          <select name="where" defaultValue={v.where ?? MEETING_PLACES[0]}>
-            {MEETING_PLACES.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-      </div>
+      <label>
+        Where would you like to meet?
+        <select name="where" defaultValue={v.where ?? MEETING_PLACES[0]}>
+          {MEETING_PLACES.map((t) => <option key={t}>{t}</option>)}
+        </select>
+      </label>
       <label>
         Anything you&apos;d like us to know
         <textarea name="message" rows={4} defaultValue={v.message} aria-invalid={!!fe.message} aria-describedby={fe.message ? "err-message" : undefined} />

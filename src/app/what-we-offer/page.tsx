@@ -10,20 +10,19 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Financial Planning & Investment Management",
-  description: "One joined-up financial plan covering retirement, investment, estate and corporate planning, with your portfolio managed by our own investment team. Start with a free first meeting.",
+  description: "A one stop shop for your finances: retirement, tax, investment, inheritance tax and business owner planning, with your portfolio managed by our own investment team. Start with a free first meeting.",
   path: "/what-we-offer",
 });
 
 export default function WhatWeOfferPage() {
   return (
     <>
-      <PageHead title="What we offer" intro="Comprehensive financial planning, with your portfolio managed by our own investment team." image="/images/lone-pine.jpg" pos="center 60%" />
+      <PageHead title="What we offer" intro="Comprehensive financial planning. A one stop shop for all your financial needs." image="/images/lone-pine.jpg" pos="center 60%" />
 
       <section className="m-w m-sec" id="planning">
         <div className="m-sec-head rv">
           <h2 className="m-h2">Comprehensive financial planning</h2>
-          <p><b>What does that mean?</b> One plan that covers every part of your financial life, built with professional planning software and reviewed with you every year.</p>
-          <p className="m-gap">Open each area to see what&apos;s included.</p>
+          <p>Which includes the following:</p>
         </div>
         <ServicesSwitch areas={areas} />
       </section>
@@ -33,8 +32,8 @@ export default function WhatWeOfferPage() {
       <section className="m-band" id="working">
         <div className="m-w m-sec">
           <div className="m-sec-head rv">
-            <h2 className="m-h2">Working with us</h2>
-            <p>From a first conversation to a long-term partnership. You decide at each stage whether to go ahead.</p>
+            <h2 className="m-h2">Client journey</h2>
+            <p>From a first conversation to a long-term partnership.</p>
           </div>
           <ol className="m-steps" style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {steps.map((s, i) => (
@@ -46,7 +45,7 @@ export default function WhatWeOfferPage() {
                   <p>{s.text}</p>
                 </li>
                 {i < steps.length - 1 && (
-                  <li className="m-arr rv" aria-hidden="true"><Icon name="arrow" /></li>
+                  <li className="m-arr rv" aria-hidden="true"><Icon name="arrowDown" /></li>
                 )}
               </Fragment>
             ))}
@@ -57,7 +56,7 @@ export default function WhatWeOfferPage() {
       <section className="m-w m-sec" id="approach">
         <div className="m-sec-head rv">
           <h2 className="m-h2">Our investment approach</h2>
-          <p>Long-term thinking, staying invested and building resilience through diversification.</p>
+          <p>Three ideas guide how we invest.</p>
         </div>
         <div className="m-grid3">
           {approach.map((a) => (

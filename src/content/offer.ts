@@ -1,26 +1,63 @@
 import type { IconName } from "@/components/Icon";
 
+/** Comprehensive financial planning, in the order Campbell Munro asked for. `blurb` is the lead line; `items` are the bullets under it. */
 export const areas: { id: string; icon: IconName; title: string; blurb: string; items: string[] }[] = [
-  { id: "financial-planning", blurb: "A cash flow plan that shows what you can afford, now and in the years ahead.", icon: "trend", title: "Financial planning", items: ["Annual cash flow forecasting, so you can see what you can afford", "Annual attitude to risk review", "ISA, pension and Capital Gains Tax allowance review", "Annual income tax review and tax return"] },
-  { id: "retirement-planning", blurb: "Pensions, ISAs and income arranged so you know when you can stop, and what you'll live on.", icon: "sun", title: "Retirement planning", items: ["Working out when you can stop work", "Pensions and savings arranged for a sustainable, tax-efficient income", "A flexible withdrawal plan that adapts as life changes", "Ongoing support all the way through retirement"] },
-  { id: "investment-management", blurb: "Portfolios built around you by our own investment team, included in your service.", icon: "pie", title: "Investment management", items: ["A portfolio built around your goals and risk profile by our in-house team, included in your service", "Specialist knowledge of investment trusts", "Capital Gains Tax monitoring", "Online access to your portfolio, any time"] },
-  { id: "estate-planning", blurb: "Passing wealth on the way you want, and planning ahead for inheritance tax.", icon: "home", title: "Estate planning", items: ["Inheritance tax and will review", "Trust planning and gifting to family during your lifetime", "The Campbell Munro family proposition, for children and grandchildren"] },
-  { id: "corporate-planning", blurb: "For business owners: taking profits efficiently, and planning a sale or succession.", icon: "briefcase", title: "Corporate planning", items: ["Taking profits from your company tax-efficiently", "Pension funding through the business", "Planning ahead for a sale, exit or succession"] },
-  { id: "adviser-and-team", blurb: "Your own adviser, backed by the whole team, with your plan and documents online.", icon: "user", title: "Your adviser and team", items: ["Regular reviews with your own adviser", "Access to the whole Campbell Munro team when you need it", "Online access to your plan and documents"] },
+  {
+    id: "retirement-planning",
+    icon: "sun",
+    title: "Retirement planning",
+    blurb: "Establishing a detailed cashflow forecast, providing the confidence to stop work and begin the next adventure.",
+    items: ["A reliable, tax-efficient income from your pensions and savings", "A flexible plan that adapts as life changes, with support throughout retirement"],
+  },
+  {
+    id: "tax-planning",
+    icon: "file",
+    title: "Tax planning",
+    blurb: "One of the few areas where substantial benefits can be achieved with certainty and underpins all our advice.",
+    items: ["The ever-changing tax landscape necessitates a flexible approach in allocating assets which we pride ourselves on."],
+  },
+  {
+    id: "investment-management",
+    icon: "pie",
+    title: "Investment management",
+    blurb: "A portfolio built and managed around your goals by our in-house team",
+    items: ["No restrictions to investment choice", "Specialist knowledge of investment trusts"],
+  },
+  {
+    id: "estate-planning",
+    icon: "home",
+    title: "Inheritance tax planning",
+    blurb: "Using flexible trusts to avoid tax without losing control or access to your monies",
+    items: ["Advice on lifetime gifting", "Will writing and review", "Lasting Power of Attorney applications", "Long term care planning"],
+  },
+  {
+    id: "business-owners",
+    icon: "briefcase",
+    title: "Business owners",
+    blurb: "Taking profits from your company tax-efficiently",
+    items: ["Pension funding through the business", "Planning ahead for a sale, exit or succession", "Corporate investment accounts"],
+  },
+  {
+    id: "adviser-and-team",
+    icon: "user",
+    title: "Your adviser and team",
+    blurb: "Regular reviews with your own adviser",
+    items: ["Access to the whole Campbell Munro team when you need it", "Online portal access to your investments and documents"],
+  },
 ];
 
 export const steps: { icon: IconName; tag?: string; title: string; text: string }[] = [
-  { icon: "chat", tag: "Free, no obligation", title: "Discovery conversation", text: "A free 30-minute conversation. You tell us what you'd like to achieve, and we explain how we work and whether we can help." },
-  { icon: "clipboard", title: "Understanding your circumstances", text: "We build a detailed picture of your finances, goals and concerns. Then we give you a clear quote before any work starts." },
-  { icon: "file", title: "Recommendations", text: "We present clear, personal recommendations and explain our thinking in plain English, so you can decide with confidence." },
-  { icon: "circleCheck", title: "Putting it in place", text: "We put the agreed plan into action for you, and handle the providers and paperwork so the move is smooth." },
-  { icon: "refresh", title: "Ongoing partnership", text: "Regular reviews keep your plan in line with your goals, with advice whenever your circumstances change." },
+  { icon: "chat", tag: "Free, no obligation", title: "Introductory call", text: "A free initial conversation. Tell us what matters to you, ask us anything, and we\u2019ll explain how we work and whether we can help." },
+  { icon: "clipboard", title: "Discovery meeting", text: "We get to know you. We ask questions and listen, to build a detailed picture of your finances, goals and concerns. We then give you a clear quote before any work starts." },
+  { icon: "file", title: "Recommendation meeting", text: "We present clear, personal recommendations and explain our thinking in plain English. Ask as many questions as you like, so you can decide with confidence." },
+  { icon: "circleCheck", title: "Implementation", text: "Once you\u2019ve agreed the plan, we put it into action and handle the providers and paperwork, so the move is smooth." },
+  { icon: "refresh", title: "We stay in touch", text: "Regular reviews keep your plan in line with your goals, and you can talk to us whenever your circumstances change." },
 ];
 
 export const approach: { icon: IconName; title: string; text: string }[] = [
-  { icon: "clock", title: "Long-term thinking", text: "We build portfolios to do well over many years, rather than trying to predict short-term market moves." },
-  { icon: "trend", title: "Staying invested, with a growing income", text: "Many of the holdings we choose have long records of raising their payouts. A reliable income means you don't need to sell investments to fund your spending, and helps you stay invested when markets are volatile." },
-  { icon: "pie", title: "Resilience through diversification", text: "A broad spread across asset classes, sectors and regions, without relying too heavily on any single company or theme." },
+  { icon: "clock", title: "Long-term thinking", text: "We focus on quality investments that can create value over many years, rather than trying to predict short-term market movements. Patience and discipline are central to our approach, helping clients stay focused on their long-term financial goals." },
+  { icon: "trend", title: "An income that keeps you invested", text: "Many of the investments we choose have a long history of growing their income distributions. That income can help support your spending needs without the need to sell investments, providing a more sustainable and confident path through changing market conditions." },
+  { icon: "pie", title: "Resilience through diversification", text: "We build portfolios across a broad range of asset classes, sectors and regions to reduce reliance on any single investment or theme. This disciplined and carefully stewarded approach aims to provide greater stability and confidence over time." },
 ];
 
 export const RISK_WARNING = "The value of investments and the income from them can go down as well as up, and you may get back less than you invest.";

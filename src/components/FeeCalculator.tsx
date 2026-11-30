@@ -39,7 +39,7 @@ export function FeeCalculator() {
 
   return (
     <div className="m-calc">
-      <label htmlFor="fee-amount">See how the fee works on your investments</label>
+      <label htmlFor="fee-amount">Work out your fee</label>
       <div className="m-calc-row">
         <div className="m-calc-field">
           <span aria-hidden="true">£</span>
@@ -61,7 +61,7 @@ export function FeeCalculator() {
       <p className="m-calc-out" id="fee-result" aria-live="polite">
         {value ? (
           <>
-            On {gbp(value)}, your overall rate would be <b>{pct(overall)} a year</b>.
+            On {gbp(value)}, your fee would be an overall rate of <b>{pct(overall)}</b>.
           </>
         ) : (
           "Enter the value of your investments."

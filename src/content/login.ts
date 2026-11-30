@@ -8,8 +8,10 @@ export type Portal = {
   forgotUrl?: string;
 };
 
-export const portals: Portal[] = [
-  { name: "Plannr", text: "Your financial plan, documents and secure messages." },
+/** Plannr is the main portal and is shown large. The platforms below it are used less, so they are smaller. */
+export const mainPortal: Portal = { name: "Plannr", text: "Your financial plan, documents and secure messages." };
+
+export const otherPortals: Portal[] = [
   { name: "Transact", text: "Your investment platform account." },
   { name: "M&G", text: "Your M&G investments and pensions." },
   { name: "AJ Bell", text: "Your AJ Bell investment account." },

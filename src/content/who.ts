@@ -1,10 +1,10 @@
 import type { IconName } from "@/components/Icon";
 
 export const stages: { icon: IconName; title: string; text: string }[] = [
-  { icon: "trend", title: "Growing your wealth", text: "You're building your career or savings and want your money working harder, with tax in mind." },
-  { icon: "briefcase", title: "Running a business", text: "You want to take profits efficiently and plan ahead for a sale, exit or succession." },
-  { icon: "sun", title: "Approaching or in retirement", text: "You want to know when you can stop work, and that your income will last." },
-  { icon: "home", title: "Passing wealth on", text: "You want to help family during your lifetime and plan ahead for inheritance tax." },
+  { icon: "user", title: "Financial Partner?", text: "Unused to making financial decisions? Has someone else always been there to help? We can fulfil that role, take away the day-to-day concerns and provide peace of mind." },
+  { icon: "briefcase", title: "Running a business?", text: "A partner for your business \u2013 advising on tax efficiency, profit structuring and succession planning" },
+  { icon: "sun", title: "Retirement on the horizon?", text: "The confidence to stop work and begin your next adventure." },
+  { icon: "home", title: "Passing wealth on?", text: "Helping the family now and in the future, without compromising your lifestyle" },
 ];
 
 export type Story = {
@@ -14,122 +14,120 @@ export type Story = {
   /** Short label on the home page accordion. */
   homeTitle: string;
   homeSummary: string;
+  /** "Read John\u2019s story". */
+  readLabel: string;
   title: string;
   intro: string;
   concernsHeading: string;
   concerns: string[];
   helped: string[];
   outcome: string[];
-  placeholder?: boolean;
 };
 
+/** Stories are example situations, not real clients. In the order Campbell Munro asked for. Signed off by compliance. */
 export const stories: Story[] = [
   {
-    id: "story-john",
-    who: "John, 51",
-    tab: "Business owner",
-    homeTitle: "Taking more from the business, and an exit on their terms",
-    homeSummary:
-      "John wanted to reduce his involvement in his company within five years. We moved more of his wealth into pensions and personal savings, tax-efficiently, so his future no longer relies on the business.",
-    title: "Taking more from the business, and an exit on his terms",
-    intro:
-      "John owns a successful limited company. He's spent years building it, keeps significant profits within it, and wants to step back or sell within three to five years.",
-    concernsHeading: "His concerns",
+    id: "story-sarah",
+    who: "Sarah, 61",
+    tab: "Retirement income",
+    homeTitle: "Knowing she could stop work at 62",
+    homeSummary: "Sarah had built up pensions and investments but didn\u2019t know if it was enough. A cash flow plan showed when she could retire and the income she\u2019d have.",
+    readLabel: "Sarah\u2019s",
+    title: "Knowing she could retire at 62",
+    intro: "Sarah would like to retire within a few years. She has built up pensions and investments, but wasn\u2019t sure whether it was enough, or what her income would look like.",
+    concernsHeading: "Her concerns",
     concerns: [
-      "Whether years of hard work would give his family lasting security",
-      "Too much of his wealth tied to the business and how it performs",
-      "How to take profits without unnecessary tax, and prepare for life after work",
+      "Have I saved enough to retire comfortably at 62?",
+      "Will my money last, or will I have to cut back later due to inflation?",
+      "Will my income be sustainable, tax-efficient and flexible? What annual return can I assume?",
     ],
     helped: [
-      "A clear financial plan built around retirement, lifestyle and long-term security",
-      "A tax-efficient strategy to move wealth from the business into personal and pension savings",
-      "Pension funding and allowances used to reduce reliance on future business income",
+      "Built a detailed cash flow plan showing how her savings could support her lifestyle",
+      "Provided access to our Income Portfolio that matched her required income whilst protecting this and the capital from inflation",
+      "Created a flexible withdrawal plan that can change as circumstances alter",
     ],
     outcome: [
-      "Confidence to reduce his involvement in the business on his own terms",
-      "More of his wealth held personally and in pensions, separate from the business",
-      "A clearer path to retirement, and more peace of mind",
+      "Peace of mind that her finances support the lifestyle she desires",
+      "Greater confidence to plan her golf holidays and enjoy her newly found leisure time",
+      "Confidence in the management of her finances free from Sarah\u2019s day-to-day involvement",
     ],
   },
   {
-    id: "story-sarah",
-    who: "Sarah, 59",
-    tab: "Retirement income",
-    homeTitle: "Knowing she could stop work at 62",
-    homeSummary:
-      "Sarah had built up pensions and investments but didn't know if it was enough. A cash flow plan showed when she could retire and the income she'd have.",
-    title: "Knowing she could retire at 62",
-    intro:
-      "Sarah has worked hard throughout her career and plans to retire within a few years. She has built up pensions and investments, but wanted to know what retirement would look like financially.",
-    concernsHeading: "Her concerns",
+    id: "story-susan",
+    who: "Susan, 76",
+    tab: "Financial partner",
+    homeTitle: "Providing security and peace of mind after the loss of a spouse",
+    homeSummary: "Susan's husband had successfully managed the family's finances and investments for many years. As his health deteriorated, one of his main concerns was ensuring Susan would continue to feel financially secure and supported after his death.",
+    readLabel: "Susan\u2019s",
+    title: "Providing security and peace of mind after the loss of a spouse",
+    intro: "Susan's husband had successfully managed the family's finances and investments for many years. As his health deteriorated, one of his main concerns was ensuring Susan would continue to feel financially secure and supported after his death.",
+    concernsHeading: "Their concerns",
     concerns: [
-      "Whether she had saved enough to retire comfortably at 62",
-      "Running out of money later, or having to cut back",
-      "Whether her income would be sustainable, tax-efficient and flexible",
+      "Will I have sufficient income to maintain my lifestyle without money worries?",
+      "How can the continuation of my husband\u2019s astute financial management be achieved?",
+      "How can I ensure that my surplus monies both now and in the future will pass to my family and not disappear in tax?",
     ],
     helped: [
-      "A detailed cash flow plan showing how her savings could support her lifestyle",
-      "Pensions and investments arranged to give a sustainable, tax-efficient income",
-      "A flexible withdrawal plan that can change with her circumstances",
+      "Structured Susan\u2019s investments and withdrawals to generate a sustainable and tax-efficient income aligned with her lifestyle requirements.",
+      "Implemented planning strategies before her husband's death to optimise tax mitigation and simplify Probate.",
+      "Established strong relationships with Susan's children and wider family, creating a coordinated approach to future financial and estate planning decisions.",
     ],
     outcome: [
-      "A clear picture of when she can retire and the income she'll have",
-      "Confidence her goals are achievable without unnecessary risk",
-      "Peace of mind that her finances support the life she wants",
+      "A reliable and tax-efficient income stream, providing Susan with financial independence and confidence in her future.",
+      "Tax mitigation to benefit the whole family, now and in the future",
+      "Ongoing support for both Susan and her family, providing reassurance during a significant life transition",
     ],
   },
   {
     id: "story-margaret",
-    who: "Margaret, 67",
+    who: "Margaret, 71 & Mike, 74",
     tab: "Inheritance tax",
-    homeTitle: "Helping her family now, and less lost to inheritance tax",
-    homeSummary:
-      "Margaret wanted her savings to benefit her children. Trust planning began moving surplus wealth out of her estate, while keeping enough for her own security.",
-    title: "Helping her family now, with less lost to inheritance tax",
-    intro:
-      "Margaret is retired and financially secure, with more savings than she needs for her lifestyle. She wants her wealth to benefit her family in the most effective way.",
-    concernsHeading: "Her concerns",
+    homeTitle: "Helping family now, and less lost to inheritance tax",
+    homeSummary: "Margaret & Mike wanted their savings to benefit their children. Trust planning began moving surplus wealth out of their estates, while keeping enough for their own security.",
+    readLabel: "Margaret & Mike\u2019s",
+    title: "Helping family now, with less lost to inheritance tax",
+    intro: "Margaret and Mike are retired GPs and financially secure, with more savings than they need for their lifestyle. They want their wealth to benefit their children & grandchildren and were not sure how to help their family now without putting their own security at risk.",
+    concernsHeading: "Their concerns",
     concerns: [
-      "A large part of her estate going in inheritance tax rather than to her children",
-      "Wanting to help her family during her lifetime, while staying secure herself",
-      "Balancing planning with possible future care costs",
+      "How much of our estates will go in inheritance tax rather than to our children?",
+      "Can we help our family now and still stay secure?",
+      "What if we need money for care costs or our circumstances change?",
     ],
     helped: [
-      "An estate plan built around her family's goals and her own long-term needs",
-      "Trust planning to begin moving surplus wealth outside her estate, with safeguards",
-      "Flexibility kept, so funds are there if she needs them",
+      "Built an estate plan around their family\u2019s goals and their own long-term needs",
+      "Used trust planning to move surplus wealth outside their estates, with safeguards",
+      "Accessed the children\u2019s and grandchildren\u2019s various tax allowances and establishing tax-free plans and accounts",
     ],
     outcome: [
-      "A clear plan to reduce the inheritance tax due on her estate",
-      "More of her wealth set to pass to her children",
-      "Peace of mind that her family's future is planned for, without risking her own",
+      "All future growth on their capital to accrue outside of their Estates for the benefit of the family free from inheritance tax",
+      "The confidence to gift to their family immediately to assist with home improvements, school fees and mortgage repayment",
     ],
   },
   {
-    id: "story-growth",
-    who: "[To confirm]",
-    tab: "Growing your wealth",
-    homeTitle: "[Fourth story to confirm]",
-    homeSummary: "[For example, a professional in their 40s investing for growth and building a pension.]",
-    title: "[Headline for a growth-focused client story]",
-    intro: "[For example, a professional in their 40s investing for growth and building a pension alongside their career.]",
-    concernsHeading: "Their concerns",
-    concerns: ["[Two or three lines]"],
-    helped: ["[Two or three lines]"],
-    outcome: ["[Two or three lines]"],
-    placeholder: true,
+    id: "story-john",
+    who: "John, 62",
+    tab: "Business owner",
+    homeTitle: "Taking more from the business, and an exit on their terms",
+    homeSummary: "John wanted to reduce his involvement in his company within five years. We moved more of his wealth into pensions and personal savings, tax-efficiently, so his future no longer relies on the business.",
+    readLabel: "John\u2019s",
+    title: "Taking more from the business, and leaving on his own terms",
+    intro: "John has spent years building a successful limited company. With most of his wealth tied up in it, he wanted to step back and pass the running of the business over to his employees with the eventual ownership passing to them. In his retirement he wanted to spend the winters abroad to enjoy his outdoor hobbies.",
+    concernsHeading: "His concerns",
+    concerns: [
+      "How do I remove the surplus cash from the company in the most tax efficient way?",
+      "How do I ensure a successful handover to my staff and continuity for all stakeholders?",
+      "How do I prepare for life after work?",
+      "How do I replace my lost income?",
+    ],
+    helped: [
+      "A clear financial plan to ensure his retirement aims were achieved.",
+      "A tax-efficient strategy to move wealth from the business into his personal ownership",
+      "By building an investment portfolio where a stable, growing income was achieved",
+    ],
+    outcome: [
+      "Confidence to reduce his involvement in the business on his own terms",
+      "His wealth held personally with tax saved to increase his spending power",
+      "Peace of mind with business concerns gone and the confidence to chase his passion for sailing and outdoor life",
+    ],
   },
-];
-
-export const faqs: { q: string; a: string; link?: { href: string; label: string }; placeholder?: boolean }[] = [
-  { q: "Is the first meeting really free?", a: "Yes. Your first meeting is free and there's no obligation. We'll talk about what you're looking for and whether we can help." },
-  {
-    q: "How do you charge?",
-    a: "After a full financial planning meeting we give you a clear quote, and nothing starts until you've agreed it. Our ongoing fee is tiered: 1% on the first £500,000, then lower rates on each part above that.",
-    link: { href: "/about-us#fees", label: "See our fees" },
-  },
-  { q: "Can you help if I own a business?", a: "Yes. We help business owners take profits tax-efficiently, fund pensions through the business and plan ahead for a sale or succession." },
-  { q: "Do I need to live near one of your offices?", a: "No. Our clients live across London and the south of England. We can meet at our Crowborough or Lichfield offices, at your home, or by video call." },
-  { q: "Will I always deal with the same person?", a: "Yes. You'll have a dedicated adviser who knows your circumstances, supported by the rest of the team." },
-  { q: "Is there a minimum amount to invest?", a: "[Campbell Munro to confirm.]", placeholder: true },
 ];

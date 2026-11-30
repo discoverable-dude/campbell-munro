@@ -6,7 +6,7 @@ export const ALLOW_INDEXING = process.env.ALLOW_INDEXING === "true";
 export const SITE = {
   name: "Campbell Munro",
   legalName: "Campbell Munro Limited",
-  tagline: "Independent financial planning and investment management",
+  tagline: "Independent financial planning, tax advice and investment management",
   email: "enquiries@campbellmunro.co.uk",
   fca: {
     frn: "170068",
@@ -23,6 +23,7 @@ export const SITE = {
       region: "East Sussex",
       postcode: "TN6 1DL",
       phone: "01892 575575" as string | null,
+      extra: null as string | null,
     },
     {
       id: "lichfield",
@@ -31,8 +32,9 @@ export const SITE = {
       locality: "Lichfield",
       region: "Staffordshire",
       postcode: "WS13 7BG",
-      // [To confirm] Campbell Munro to supply the Lichfield number.
-      phone: null as string | null,
+      phone: "01543 418008" as string | null,
+      /** Shown under the Lichfield details on the contact page. */
+      extra: "Andrew Fearne mobile: 07973 306770" as string | null,
     },
   ],
 } as const;
@@ -48,7 +50,6 @@ export const NAV = [
     children: [
       { label: "Life stages", href: "/who-we-help#stages" },
       { label: "Client stories", href: "/who-we-help#stories" },
-      { label: "Questions people ask", href: "/who-we-help#faq" },
     ],
   },
   {
@@ -66,7 +67,7 @@ export const NAV = [
     href: "/what-we-offer",
     children: [
       { label: "Comprehensive financial planning", href: "/what-we-offer#planning" },
-      { label: "Working with us", href: "/what-we-offer#working" },
+      { label: "Client journey", href: "/what-we-offer#working" },
       { label: "Our investment approach", href: "/what-we-offer#approach" },
     ],
   },

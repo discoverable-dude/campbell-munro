@@ -29,7 +29,7 @@ export function TeamPanel({ team }: { team: Person[] }) {
           {p.credentials && (
             <ul className="m-creds" aria-label="Qualifications">{p.credentials.map((c) => <li key={c}>{c}</li>)}</ul>
           )}
-          <p className="bio">{p.bio}</p>
+          {p.bio?.map((para) => <p className="bio" key={para.slice(0, 20)}>{para}</p>)}
           <span className="off"><Icon name="pin" />{p.office}</span>
           <div><Link href="/contact" className="m-btn m-btn-p">Book a free first meeting</Link></div>
         </div>

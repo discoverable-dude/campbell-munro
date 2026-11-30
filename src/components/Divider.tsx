@@ -13,8 +13,7 @@ export function Divider({ from, to, photo = "/images/lone-pine.jpg" }: { from: T
 
   if (dividers === "1")
     return (
-      <div className="do-strip">
-        <Image src={photo} alt="" fill sizes="100vw" quality={60} />
+      <div className="do-strip" style={{ backgroundImage: `url(${photo})` }}>
         <div className="do-strip-shade" aria-hidden="true" />
         <p>Independent. Transparent. Personal.</p>
       </div>

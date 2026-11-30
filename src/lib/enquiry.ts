@@ -1,4 +1,3 @@
-export const TOPICS = ["Planning for retirement", "Investing and growing my wealth", "Business owner planning", "Passing wealth on", "Something else"] as const;
 export const MEETING_PLACES = ["Crowborough office", "Lichfield office", "Video call", "No preference"] as const;
 
 export type EnquiryState = {
@@ -16,7 +15,6 @@ export function validateEnquiry(form: FormData) {
     name: get("name"),
     phone: get("phone"),
     email: get("email"),
-    topic: get("topic"),
     where: get("where"),
     message: get("message"),
   };
@@ -26,7 +24,6 @@ export function validateEnquiry(form: FormData) {
   if (!EMAIL_RE.test(values.email) || values.email.length > 200) fieldErrors.email = "Please enter a valid email address.";
   if (values.phone && !/^[0-9+()\-\s]{6,25}$/.test(values.phone)) fieldErrors.phone = "Please check your phone number.";
   if (values.message.length > 3000) fieldErrors.message = "Please keep your message under 3,000 characters.";
-  if (!(TOPICS as readonly string[]).includes(values.topic)) values.topic = TOPICS[0];
   if (!(MEETING_PLACES as readonly string[]).includes(values.where)) values.where = MEETING_PLACES[0];
   return { values, fieldErrors };
 }

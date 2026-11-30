@@ -6,7 +6,6 @@ export type EnquiryValues = {
   name: string;
   phone: string;
   email: string;
-  topic: string;
   where: string;
   message: string;
 };
@@ -45,7 +44,7 @@ export function renderEnquiryEmail(v: EnquiryValues) {
 <title>New website enquiry</title>
 </head>
 <body style="margin:0;padding:0;background:#E9EDF3;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">New enquiry from ${e(v.name)}: ${e(v.topic)}. Reply to arrange their free first meeting.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">New enquiry from ${e(v.name)}. Reply to arrange their free first meeting.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E9EDF3;">
 <tr><td align="center" style="padding:24px 12px;">
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">
@@ -63,7 +62,6 @@ export function renderEnquiryEmail(v: EnquiryValues) {
         ${row("Name", e(v.name))}
         ${row("Email", link(mailto, v.email))}
         ${row("Phone", v.phone ? link("tel:" + v.phone.replace(/[^0-9+]/g, ""), v.phone) : `<span style="color:${MUTED};">Not given</span>`)}
-        ${row("Wants to talk about", e(v.topic))}
         ${row("Would like to meet", e(v.where))}
       </table>
     </td></tr>
@@ -94,7 +92,6 @@ export function renderEnquiryEmail(v: EnquiryValues) {
     `Name: ${v.name}`,
     `Email: ${v.email}`,
     `Phone: ${v.phone || "Not given"}`,
-    `Wants to talk about: ${v.topic}`,
     `Would like to meet: ${v.where}`,
     "",
     "Their message:",
